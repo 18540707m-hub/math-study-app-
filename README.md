@@ -12,7 +12,7 @@ The study path uses the public 735-page arXiv version as its default pagination.
 - Adaptive tutor controls: school math, gentle intuition, undergraduate, or formal proof-focused.
 - Interactive category diagram showing objects, morphisms, and composition.
 - A sample exercise with an explanation that steps back to ordinary routes and maps.
-- Cloudflare Pages Function for live LLM tutoring. The API key stays on the server.
+- Cloudflare Pages Function and Workers entry point for live LLM tutoring. The API key stays on the server.
 - Progressive Web App shell, so it can be added to a phone's home screen when hosted.
 
 ## Run locally
@@ -27,15 +27,15 @@ Open `http://localhost:8000`. The app works without a live API endpoint; the tut
 
 ## Enable live tutor replies
 
-Deploy this repository as a **Cloudflare Pages** project, with this directory as the project root and no build command. `functions/api/tutor.js` serves `/api/tutor`.
+The Cloudflare dashboard's current Git-connected deployment flow offers a **Workers** project. This repository includes `worker.js` and `wrangler.jsonc` so that `npx wrangler deploy` serves the static app and routes `/api/tutor` to the live tutor function. The existing `functions/api/tutor.js` also supports a legacy Cloudflare Pages Git project.
 
-In Cloudflare Pages project settings, add `OPENAI_API_KEY` and a private `STUDY_ACCESS_CODE` as secret environment variables. Enter that access code in the app’s Settings. Optionally add `STUDY_MODEL` as a regular environment variable to select an API model available to your account. The default is `gpt-6-luna`, the cost-efficient model family. Redeploy after setting variables. Never put an API key in `app.js` or another browser file.
+In Cloudflare Workers project settings, add `OPENAI_API_KEY` and a private `STUDY_ACCESS_CODE` as secret variables. Enter that access code in the app’s Settings. Optionally add `STUDY_MODEL` as a regular variable to select an API model available to your account. The default is `gpt-6-luna`, a cost-efficient model. Redeploy after setting variables. Never put an API key in `app.js` or another browser file.
 
 The function sends only the recent chat messages and the selected study mode, chapter, topic, and page number. It does not upload the imported PDF. To ask about an exact passage, paste the relevant excerpt into the tutor chat yourself.
 
 ## Publish from GitHub
 
-Create a new GitHub repository called `math-study-app`, push this folder's contents, and connect the repository to Cloudflare Pages for the live tutor. A static GitHub Pages deployment can host the study room UI, but it cannot run the secure server-side tutor function by itself.
+Connect this GitHub repository to Cloudflare Workers Builds and use `npx wrangler deploy` as the deploy command. A static GitHub Pages deployment can host the study room UI, but it cannot run the secure server-side tutor function by itself.
 
 ## Next steps
 
