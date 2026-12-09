@@ -17,8 +17,9 @@ const lessons = [
   { title: 'What is an ∞-topos?', intro: 'An ∞-topos is a higher-categorical setting that behaves in key ways like a category of spaces or sheaves.', tags: ['spaces','sheaves','descent'], prompt: 'Give me an intuitive first picture of an ∞-topos, then carefully distinguish the picture from the formal definition.' }
 ];
 const STORE = 'mathStudyRoom.v1';
-const initial = { page: 1, totalPages: 735, chapter: 0, readPages: [], notes: [], pdfName: '', level: 'school', accessCode: '' };
+const initial = { page: 1, totalPages: 949, chapter: 0, readPages: [], notes: [], pdfName: '', level: 'school', accessCode: '' };
 let state = { ...initial, ...safeRead() };
+if (!state.pdfName && state.totalPages === 735) state.totalPages = initial.totalPages;
 let importedPdfUrl = null;
 let selectedArrows = [];
 const $ = id => document.getElementById(id);
@@ -134,7 +135,7 @@ document.querySelectorAll('.arrow').forEach(el=>el.addEventListener('click',()=>
 $('resetDiagram').addEventListener('click',()=>{selectedArrows=[];document.querySelectorAll('.arrow,.object').forEach(x=>x.classList.remove('active'));$('composePath').classList.remove('visible');document.querySelector('.path-label').classList.remove('visible');$('diagramToast').textContent='Try the route A → B → C'});
 $('addNote').addEventListener('click',()=>{$('noteText').value='';$('noteDialog').showModal()});
 $('saveNote').addEventListener('click',()=>{const note=$('noteText').value.trim();if(note){state.notes.push({page:state.page,chapter:chapters[state.chapter].title,text:note,createdAt:new Date().toISOString()});persist();toast(`Note saved on page ${state.page}`)}});
-$('settingsButton').addEventListener('click',()=>{$('settingsPage').value=state.page;$('settingsTotal').value=state.totalPages;$('accessCode').value=state.accessCode||'';$('settingsDialog').showModal()}); $('settingsPage').addEventListener('change',e=>setPage(e.target.value)); $('settingsTotal').addEventListener('change',e=>{state.totalPages=Math.max(1,Math.min(20000,Number(e.target.value)||735));if(state.page>state.totalPages)state.page=state.totalPages;persist()}); $('accessCode').addEventListener('change',e=>{state.accessCode=e.target.value.trim();persist()});
+$('settingsButton').addEventListener('click',()=>{$('settingsPage').value=state.page;$('settingsTotal').value=state.totalPages;$('accessCode').value=state.accessCode||'';$('settingsDialog').showModal()}); $('settingsPage').addEventListener('change',e=>setPage(e.target.value)); $('settingsTotal').addEventListener('change',e=>{state.totalPages=Math.max(1,Math.min(20000,Number(e.target.value)||949));if(state.page>state.totalPages)state.page=state.totalPages;persist()}); $('accessCode').addEventListener('change',e=>{state.accessCode=e.target.value.trim();persist()});
 
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
 if(state.pdfName) readPdfBlob().then(blob=>{if(blob)showPdf(blob,state.pdfName)}).catch(()=>{});
