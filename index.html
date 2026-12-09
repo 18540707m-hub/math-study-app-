@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1e9">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>Math Study Room · Higher Topos Theory</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Math Study Room home">
+        <span class="brand-mark">∿</span><span>Math Study Room</span>
+      </a>
+      <div class="topbar-center"><span class="book-kicker">READING PATH</span><span class="book-name">Higher Topos Theory <span class="edition" id="editionLabel">· 735-page version</span></span></div>
+      <button class="icon-button" id="settingsButton" aria-label="Open settings" title="Settings">⚙</button>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-head"><span class="eyebrow">YOUR PATH</span><button class="sidebar-close" id="closeSidebar" aria-label="Close chapters">×</button></div>
+        <div class="path-progress"><div class="progress-copy"><span>Book progress</span><b id="bookProgress">0%</b></div><div class="progress-track"><i id="progressBar"></i></div></div>
+        <nav id="chapterList" class="chapter-list" aria-label="Book chapters"></nav>
+        <div class="sidebar-note"><span class="note-icon">✳</span><p>We can always pause and rebuild an idea from school math. No assumed algebra leaps.</p></div>
+      </aside>
+      <button id="scrim" class="scrim" aria-label="Close navigation"></button>
+
+      <section class="study-column">
+        <div class="mobile-row"><button class="mobile-menu" id="menuButton">☰ <span>Chapters</span></button><span class="mobile-progress" id="mobilePage"></span></div>
+        <div class="welcome-line"><div><span class="eyebrow">A PATIENT, PAGE-BY-PAGE COURSE</span><h1 id="chapterHeading">Start with the foundations</h1></div><button class="save-button" id="markRead">✓ <span>Mark page understood</span></button></div>
+        <div class="reading-grid">
+          <article class="reader-card">
+            <div class="reader-toolbar"><div class="reader-label"><span class="live-dot"></span><span id="readerLabel">YOUR BOOK</span></div><div class="reader-actions"><button id="uploadBook" class="subtle-button">↥ <span>Load my PDF</span></button><input type="file" id="pdfInput" accept="application/pdf" hidden><button class="subtle-button" id="hidePdf" hidden>Close PDF</button></div></div>
+            <div class="reader-body" id="readerBody">
+              <div class="book-empty" id="bookEmpty">
+                <div class="book-icon">▤</div>
+                <div class="book-empty-copy"><strong>Your copy, your pace</strong><p>Load the version of <em>Higher Topos Theory</em> you’re reading. It stays on this device. The app keeps your reading position and notes alongside it.</p></div>
+                <button class="primary-button" id="loadPdfCta">Choose a PDF <span>→</span></button>
+                <span class="microcopy">You can also use the app beside a printed book.</span>
+              </div>
+              <iframe id="pdfFrame" title="Your imported book" hidden></iframe>
+            </div>
+            <div class="reader-footer"><button id="prevPage" class="round-arrow" aria-label="Previous page">←</button><span>PAGE <input id="pageNumber" type="number" min="1" value="1" aria-label="Current book page"> <span id="pageTotal">/ 735</span></span><button id="nextPage" class="round-arrow" aria-label="Next page">→</button><span class="footer-spacer"></span><button class="text-button" id="addNote">＋ Add a note</button></div>
+          </article>
+          <aside class="daily-card">
+            <div class="daily-top"><span class="eyebrow">TODAY’S SMALL STEP</span><span class="day-tag">12 min</span></div>
+            <h2 id="lessonTitle">What is a category?</h2>
+            <p id="lessonIntro">Before the “higher” part, let’s make sure the ordinary version feels familiar: objects, arrows, and a way to compose arrows.</p>
+            <div class="concept-pills" id="conceptPills"><span>objects</span><span>arrows</span><span>composition</span></div>
+            <button class="primary-button lesson-button" id="openLesson">Begin this step <span>→</span></button>
+            <div class="stepback"><span>↶</span><p><b>Need a step back?</b><br>Ask for a school-level explanation anytime.</p></div>
+          </aside>
+        </div>
+
+        <section class="practice-section">
+          <div class="section-heading"><div><span class="eyebrow">MAKE THE IDEA VISIBLE</span><h2>A category as a little map</h2></div><button id="resetDiagram" class="text-button">Reset picture ↺</button></div>
+          <div class="visual-card">
+            <div class="visual-copy"><span class="visual-index">01 / INTERACTIVE PICTURE</span><h3>Arrows can compose</h3><p>A category is like a map where routes can be joined. Tap an arrow to see what it does. The curved arc is the composed route.</p><div class="visual-legend"><span><i class="legend-dot blue"></i>object</span><span><i class="legend-line"></i>morphism</span><span><i class="legend-line gold"></i>composition</span></div></div>
+            <div class="diagram-wrap">
+              <svg id="categoryDiagram" viewBox="0 0 560 235" role="img" aria-label="Three objects connected by composable arrows">
+                <path class="compose-path" id="composePath" d="M 110 60 Q 280 -5 450 60" />
+                <text class="path-label" x="273" y="27">g ∘ f</text>
+                <line class="arrow" data-name="f" x1="143" y1="118" x2="249" y2="118"/><polygon class="arrow-head" points="249,118 239,112 239,124"/><text class="arrow-label" x="195" y="104">f</text>
+                <line class="arrow" data-name="g" x1="311" y1="118" x2="417" y2="118"/><polygon class="arrow-head" points="417,118 407,112 407,124"/><text class="arrow-label" x="364" y="104">g</text>
+                <circle class="object" cx="110" cy="118" r="30"/><circle class="object" cx="280" cy="118" r="30"/><circle class="object" cx="450" cy="118" r="30"/>
+                <text class="object-label" x="110" y="124">A</text><text class="object-label" x="280" y="124">B</text><text class="object-label" x="450" y="124">C</text>
+                <text class="diagram-hint" x="280" y="202">tap f, then g</text>
+              </svg>
+              <div id="diagramToast" class="diagram-toast" aria-live="polite">Try the route A → B → C</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="question-card">
+          <div class="question-badge">✎</div><div class="question-copy"><span class="eyebrow">CHECK YOUR INTUITION</span><h3>If you walk from A to B, then B to C, what single arrow describes the whole trip?</h3><div class="answer-row"><input id="answerInput" type="text" placeholder="Try it in your own words…" aria-label="Your answer"><button class="primary-button" id="checkAnswer">Check my thinking <span>→</span></button></div><p class="answer-feedback" id="answerFeedback" aria-live="polite"></p></div>
+        </section>
+        <footer class="footer-note">Built for curiosity, not speed <span>✳</span></footer>
+      </section>
+
+      <aside class="tutor-panel" id="tutorPanel">
+        <div class="tutor-heading"><div><span class="eyebrow">YOUR STUDY COMPANION</span><h2>Ask anything</h2></div><button class="icon-button tutor-close" id="closeTutor" aria-label="Close tutor">×</button><span class="online-pill"><i></i> ALWAYS HERE</span></div>
+        <div class="tutor-mode"><span>Explain it</span><select id="levelSelect" aria-label="Explanation level"><option value="school">Start from school math</option><option value="gentle">Gentle intuition</option><option value="standard">Undergraduate level</option><option value="formal">Formal / proof-focused</option></select></div>
+        <div class="chat-log" id="chatLog" aria-live="polite">
+          <div class="message tutor-message"><div class="avatar">∿</div><div class="bubble"><p>Hi. We’ll take this one idea at a time. If I use a word that feels like a leap, say <b>“back up”</b> and we’ll rebuild it from simpler ground.</p><span class="message-meta">STUDY COMPANION · NOW</span></div></div>
+          <div class="quick-prompts"><button data-prompt="Explain this like I’m rebuilding the idea from high-school math.">Start simpler</button><button data-prompt="Give me one easier practice question first.">An easier question</button><button data-prompt="Show me a picture or analogy for this idea.">Show me a picture</button></div>
+        </div>
+        <div class="tutor-compose"><div class="context-chip">↳ <span>Using today’s idea: categories & composition</span></div><textarea id="chatInput" rows="2" placeholder="Ask, disagree, or say ‘back up’…"></textarea><div class="compose-bottom"><span>Hints first · explanations when you ask</span><button id="sendMessage" aria-label="Send message">↑</button></div><div class="api-hint" id="apiHint">Tutor demo is ready. Add an API key in the setup guide to enable live LLM replies.</div></div>
+      </aside>
+    </main>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+  <dialog id="noteDialog"><form method="dialog"><div class="dialog-head"><div><span class="eyebrow">YOUR NOTE</span><h2>Save a thought</h2></div><button class="icon-button" aria-label="Close">×</button></div><textarea id="noteText" rows="5" placeholder="What do you want to remember or ask about later?"></textarea><div class="dialog-actions"><button class="text-button" value="cancel">Cancel</button><button id="saveNote" class="primary-button" value="save">Save note</button></div></form></dialog>
+  <dialog id="settingsDialog"><form method="dialog"><div class="dialog-head"><div><span class="eyebrow">PERSONALIZE</span><h2>Your reading setup</h2></div><button class="icon-button" aria-label="Close">×</button></div><p>Set the total pages for the version you’re using. The default is the public 735-page version; the publisher edition lists 944 pages.</p><label class="setting-label">Total pages in my copy<input id="settingsTotal" type="number" min="1" max="20000" value="735"></label><label class="setting-label">Starting page<input id="settingsPage" type="number" min="1" value="1"></label><label class="setting-label">Tutor access code <small>(only if you set one during deployment)</small><input id="accessCode" type="password" autocomplete="off" placeholder="Optional for local demo"></label><div class="dialog-actions"><button class="primary-button" value="close">Done</button></div></form></dialog>
+  <script src="./app.js"></script>
+</body>
+</html>
