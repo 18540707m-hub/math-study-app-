@@ -1,0 +1,9 @@
+{
+  "name": "Math Study Room — Higher Topos Theory",
+  "short_name": "Math Study Room",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f1e9",
+  "theme_color": "#f4f1e9",
+  "description": "A patient, page-by-page study companion for Higher Topos Theory."
+}
