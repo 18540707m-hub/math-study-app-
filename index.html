@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f4f1e9">
   <link rel="manifest" href="./manifest.webmanifest">
   <title>Math Study Room · Higher Topos Theory</title>
-  <link rel="stylesheet" href="./styles.css?v=tutor-button-1">
+  <link rel="stylesheet" href="./styles.css?v=ias-book-1">
 </head>
 <body>
   <div class="app-shell">
@@ -37,13 +37,15 @@
             <div class="reader-body" id="readerBody">
               <div class="book-empty" id="bookEmpty">
                 <div class="book-icon">▤</div>
-                <div class="book-empty-copy"><strong>Your copy, your pace</strong><p>Load the version of <em>Higher Topos Theory</em> you’re reading. It stays on this device. The app keeps your reading position and notes alongside it.</p></div>
+                <div class="book-empty-copy"><strong>Your copy, your pace</strong><p>Open the IAS-hosted PDF here, or load a copy you already have. Your reading position and notes stay alongside the book.</p></div>
+                <button class="official-book-button" id="openIasPdf">Open the IAS PDF here <span>→</span></button>
+                <a class="microcopy official-book-link" href="https://www.math.ias.edu/~lurie/papers/HTT.pdf" target="_blank" rel="noopener">Or open the original PDF at IAS</a>
                 <button class="primary-button" id="loadPdfCta">Choose a PDF <span>→</span></button>
                 <span class="microcopy">You can also use the app beside a printed book.</span>
               </div>
               <iframe id="pdfFrame" title="Your imported book" hidden></iframe>
             </div>
-            <div class="reader-footer"><button id="prevPage" class="round-arrow" aria-label="Previous page">←</button><span>PAGE <input id="pageNumber" type="number" min="1" value="1" aria-label="Current book page"> <span id="pageTotal">/ 735</span></span><button id="nextPage" class="round-arrow" aria-label="Next page">→</button><span class="footer-spacer"></span><button class="text-button" id="addNote">＋ Add a note</button></div>
+            <div class="reader-footer"><button id="prevPage" class="round-arrow" aria-label="Previous page">←</button><span>PDF PAGE <input id="pageNumber" type="number" min="1" value="1" aria-label="Current PDF page"> <span id="pageTotal">/ 735</span></span><button id="nextPage" class="round-arrow" aria-label="Next page">→</button><span class="footer-spacer"></span><button class="text-button" id="addNote">＋ Add a note</button></div>
           </article>
           <aside class="daily-card">
             <div class="daily-top"><span class="eyebrow">TODAY’S SMALL STEP</span><span class="day-tag">12 min</span></div>
@@ -94,6 +96,6 @@
   </div>
   <dialog id="noteDialog"><form method="dialog"><div class="dialog-head"><div><span class="eyebrow">YOUR NOTE</span><h2>Save a thought</h2></div><button class="icon-button" aria-label="Close">×</button></div><textarea id="noteText" rows="5" placeholder="What do you want to remember or ask about later?"></textarea><div class="dialog-actions"><button class="text-button" value="cancel">Cancel</button><button id="saveNote" class="primary-button" value="save">Save note</button></div></form></dialog>
   <dialog id="settingsDialog"><form method="dialog"><div class="dialog-head"><div><span class="eyebrow">PERSONALIZE</span><h2>Your reading setup</h2></div><button class="icon-button" aria-label="Close">×</button></div><p>Set the total pages for the version you’re using. The default is the public 735-page version; the publisher edition lists 944 pages.</p><label class="setting-label">Total pages in my copy<input id="settingsTotal" type="number" min="1" max="20000" value="735"></label><label class="setting-label">Starting page<input id="settingsPage" type="number" min="1" value="1"></label><label class="setting-label">Tutor access code <small>(only if you set one during deployment)</small><input id="accessCode" type="password" autocomplete="off" placeholder="Optional for local demo"></label><div class="dialog-actions"><button class="primary-button" value="close">Done</button></div></form></dialog>
-  <script src="./app.js?v=tutor-button-1"></script>
+  <script src="./app.js?v=ias-book-1"></script>
 </body>
 </html>
