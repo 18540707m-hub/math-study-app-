@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f4f1e9">
   <link rel="manifest" href="./manifest.webmanifest">
   <title>Math Study Room · Higher Topos Theory</title>
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=tutor-button-1">
 </head>
 <body>
   <div class="app-shell">
@@ -94,6 +94,6 @@
   </div>
   <dialog id="noteDialog"><form method="dialog"><div class="dialog-head"><div><span class="eyebrow">YOUR NOTE</span><h2>Save a thought</h2></div><button class="icon-button" aria-label="Close">×</button></div><textarea id="noteText" rows="5" placeholder="What do you want to remember or ask about later?"></textarea><div class="dialog-actions"><button class="text-button" value="cancel">Cancel</button><button id="saveNote" class="primary-button" value="save">Save note</button></div></form></dialog>
   <dialog id="settingsDialog"><form method="dialog"><div class="dialog-head"><div><span class="eyebrow">PERSONALIZE</span><h2>Your reading setup</h2></div><button class="icon-button" aria-label="Close">×</button></div><p>Set the total pages for the version you’re using. The default is the public 735-page version; the publisher edition lists 944 pages.</p><label class="setting-label">Total pages in my copy<input id="settingsTotal" type="number" min="1" max="20000" value="735"></label><label class="setting-label">Starting page<input id="settingsPage" type="number" min="1" value="1"></label><label class="setting-label">Tutor access code <small>(only if you set one during deployment)</small><input id="accessCode" type="password" autocomplete="off" placeholder="Optional for local demo"></label><div class="dialog-actions"><button class="primary-button" value="close">Done</button></div></form></dialog>
-  <script src="./app.js"></script>
+  <script src="./app.js?v=tutor-button-1"></script>
 </body>
 </html>
