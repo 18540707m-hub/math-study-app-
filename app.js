@@ -17,9 +17,7 @@ const lessons = [
   { title: 'What is an ∞-topos?', intro: 'An ∞-topos is a higher-categorical setting that behaves in key ways like a category of spaces or sheaves.', tags: ['spaces','sheaves','descent'], prompt: 'Give me an intuitive first picture of an ∞-topos, then carefully distinguish the picture from the formal definition.' }
 ];
 const STORE = 'mathStudyRoom.v1';
-const IAS_PDF_URL = 'https://www.math.ias.edu/~lurie/papers/HTT.pdf';
-const IAS_PDF_PAGES = 949;
-const initial = { page: 1, totalPages: 735, chapter: 0, readPages: [], notes: [], pdfName: '', pdfSource: '', level: 'school', accessCode: '' };
+const initial = { page: 1, totalPages: 735, chapter: 0, readPages: [], notes: [], pdfName: '', level: 'school', accessCode: '' };
 let state = { ...initial, ...safeRead() };
 let importedPdfUrl = null;
 let selectedArrows = [];
@@ -41,7 +39,7 @@ function updateProgress() {
   $('pageNumber').value = state.page;
   $('mobilePage').textContent = `Page ${state.page} / ${state.totalPages}`;
   $('pageTotal').textContent = `/ ${state.totalPages}`;
-  $('editionLabel').textContent = state.pdfSource==='ias' ? `· IAS PDF · ${state.totalPages} pages` : `· ${state.totalPages}-page version`;
+  $('editionLabel').textContent = `· ${state.totalPages}-page version`;
   renderChapters();
 }
 function renderChapters() {
@@ -63,7 +61,6 @@ function setPage(value) {
   state.page = page;
   $('pageNumber').value = page;
   if (importedPdfUrl) $('pdfFrame').src = `${importedPdfUrl}#page=${page}`;
-  else if (state.pdfSource==='ias') $('pdfFrame').src = `${IAS_PDF_URL}#page=${page}`;
   persist();
 }
 function markRead() {
@@ -112,13 +109,8 @@ async function attachPdf(file) {
 }
 function showPdf(file,name) {
   if(importedPdfUrl) URL.revokeObjectURL(importedPdfUrl);
-  importedPdfUrl=URL.createObjectURL(file); state.pdfName=name; state.pdfSource='local'; persist();
+  importedPdfUrl=URL.createObjectURL(file); state.pdfName=name; persist();
   $('bookEmpty').hidden=true; $('pdfFrame').hidden=false; $('pdfFrame').src=`${importedPdfUrl}#page=${state.page}`; $('hidePdf').hidden=false; $('readerLabel').textContent=name.toUpperCase().slice(0,32); $('pageTotal').textContent=`/ ${state.totalPages}`; toast('Your book is open on this device');
-}
-function showIasPdf() {
-  if(importedPdfUrl){URL.revokeObjectURL(importedPdfUrl);importedPdfUrl=null;}
-  state.pdfName='Higher Topos Theory · IAS PDF'; state.pdfSource='ias'; state.totalPages=IAS_PDF_PAGES; persist();
-  $('bookEmpty').hidden=true; $('pdfFrame').hidden=false; $('pdfFrame').src=`${IAS_PDF_URL}#page=${state.page}`; $('hidePdf').hidden=false; $('readerLabel').textContent='HIGHER TOPOS THEORY · IAS PDF'; $('pageTotal').textContent=`/ ${state.totalPages}`;
 }
 function hidePdf() { if(importedPdfUrl)URL.revokeObjectURL(importedPdfUrl); importedPdfUrl=null; $('pdfFrame').src=''; $('pdfFrame').hidden=true; $('bookEmpty').hidden=false; $('hidePdf').hidden=true; $('readerLabel').textContent='YOUR BOOK'; }
 
@@ -130,7 +122,6 @@ $('pageNumber').addEventListener('change',e=>setPage(e.target.value));
 $('prevPage').addEventListener('click',()=>setPage(state.page-1)); $('nextPage').addEventListener('click',()=>setPage(state.page+1));
 $('markRead').addEventListener('click',markRead);
 $('uploadBook').addEventListener('click',()=>$('pdfInput').click()); $('loadPdfCta').addEventListener('click',()=>$('pdfInput').click()); $('pdfInput').addEventListener('change',e=>attachPdf(e.target.files[0])); $('hidePdf').addEventListener('click',hidePdf);
-$('openIasPdf').addEventListener('click',showIasPdf);
 $('menuButton').addEventListener('click',()=>{$('sidebar').classList.add('open');$('scrim').classList.add('show')}); $('closeSidebar').addEventListener('click',closeSidebar); $('scrim').addEventListener('click',closeSidebar);
 $('sendMessage').addEventListener('click',send); $('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
 document.querySelectorAll('.quick-prompts button').forEach(button=>button.addEventListener('click',()=>{$('chatInput').value=button.dataset.prompt;send()}));
@@ -146,5 +137,4 @@ $('saveNote').addEventListener('click',()=>{const note=$('noteText').value.trim(
 $('settingsButton').addEventListener('click',()=>{$('settingsPage').value=state.page;$('settingsTotal').value=state.totalPages;$('accessCode').value=state.accessCode||'';$('settingsDialog').showModal()}); $('settingsPage').addEventListener('change',e=>setPage(e.target.value)); $('settingsTotal').addEventListener('change',e=>{state.totalPages=Math.max(1,Math.min(20000,Number(e.target.value)||735));if(state.page>state.totalPages)state.page=state.totalPages;persist()}); $('accessCode').addEventListener('change',e=>{state.accessCode=e.target.value.trim();persist()});
 
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
-if(state.pdfSource==='ias') showIasPdf();
-else if(state.pdfName) readPdfBlob().then(blob=>{if(blob)showPdf(blob,state.pdfName)}).catch(()=>{});
+if(state.pdfName) readPdfBlob().then(blob=>{if(blob)showPdf(blob,state.pdfName)}).catch(()=>{});
